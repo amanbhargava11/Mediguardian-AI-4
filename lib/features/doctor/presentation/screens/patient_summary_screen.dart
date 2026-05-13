@@ -85,7 +85,7 @@ class PatientSummaryScreen
                     children: [
                       infoTile(
                         'Patient Name',
-                        'Aman Bhargava',
+                        'Khushi Chouhan',
                       ),
 
                       infoTile(

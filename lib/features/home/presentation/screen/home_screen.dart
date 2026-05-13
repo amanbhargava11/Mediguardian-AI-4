@@ -1,6 +1,11 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../reports/presentation/screens/reports_screen.dart';
+import '../../../ai_chat/presentation/screens/ai_chat_screen.dart';
+import '../../../patient/presentation/screens/patient_dashboard.dart';
+import '../../../patient/presentation/screens/profile_screen.dart';
+import '../../../diet/presentation/screens/diet_dashboard.dart';
 
 // ════════════════════════════════════════════
 //  THEME CONSTANTS
@@ -9,7 +14,7 @@ const kTeal      = Color(0xFF1DB8A0);
 const kTealLight = Color(0xFFE6F9F5);
 const kBg        = Color(0xFFEDF8F5);
 const kCardBg    = Colors.white;
-const kTextDark  = Color(0xFF0D2B24);
+const kTextDark  = Color(0xFF0D2B24);   // ✅ Fixed: was 'ceonst'
 const kTextGrey  = Color(0xFF8FA8A2);
 const kRed       = Color(0xFFFF3B30);
 
@@ -41,10 +46,10 @@ class _HomeScreenState extends State<HomeScreen>
   late AnimationController _staggerCtrl;
   late AnimationController _pulseCtrl;
 
-  late Animation<double>  _fadeAnim;
-  late Animation<Offset>  _slideAnim;
-  late Animation<double>  _ringAnim;
-  late Animation<double>  _pulseAnim;
+  late Animation<double> _fadeAnim;
+  late Animation<Offset> _slideAnim;
+  late Animation<double> _ringAnim;
+  late Animation<double> _pulseAnim;
 
   @override
   void initState() {
@@ -73,8 +78,9 @@ class _HomeScreenState extends State<HomeScreen>
 
     _entryCtrl.forward().then((_) {
       _ringCtrl.forward();
-      Future.delayed(const Duration(milliseconds: 250),
-          () { if (mounted) _staggerCtrl.forward(); });
+      Future.delayed(const Duration(milliseconds: 250), () {
+        if (mounted) _staggerCtrl.forward();
+      });
     });
   }
 
@@ -94,10 +100,10 @@ class _HomeScreenState extends State<HomeScreen>
   Widget build(BuildContext context) {
     final pages = [
       _homePage(),
-      _placeholder(Icons.bar_chart_rounded,   'Analytics'),
-      _placeholder(Icons.smart_toy_rounded,   'AI Doctor'),
-      _placeholder(Icons.favorite_rounded,    'Health'),
-      _placeholder(Icons.person_rounded,      'Profile'),
+      const ReportsScreen(),
+      const AiChatScreen(),
+      const PatientDashboard(),
+      const ProfileScreen(),
     ];
 
     return Scaffold(
@@ -106,7 +112,7 @@ class _HomeScreenState extends State<HomeScreen>
       body: SafeArea(
         child: Obx(() => AnimatedSwitcher(
           duration: const Duration(milliseconds: 380),
-          switchInCurve:  Curves.easeOut,
+          switchInCurve: Curves.easeOut,
           switchOutCurve: Curves.easeIn,
           transitionBuilder: (child, anim) => FadeTransition(
             opacity: anim,
@@ -127,26 +133,16 @@ class _HomeScreenState extends State<HomeScreen>
     );
   }
 
-  Widget _placeholder(IconData icon, String title) => Center(
-    child: Column(mainAxisSize: MainAxisSize.min, children: [
-      Icon(icon, size: 64, color: kTeal),
-      const SizedBox(height: 16),
-      Text(title,
-          style: const TextStyle(fontSize: 26,
-              fontWeight: FontWeight.bold, color: kTextDark)),
-    ]),
-  );
-
   // ════════════════════════════════════════
   //  BOTTOM NAV
   // ════════════════════════════════════════
   Widget _buildNav() {
     const items = [
-      (Icons.home_rounded,          'Home'),
-      (Icons.bar_chart_rounded,     'Reports'),
-      (Icons.smart_toy_rounded,     'AI Doctor'),
-      (Icons.favorite_rounded,      'Health'),
-      (Icons.person_rounded,        'Profile'),
+      (Icons.home_rounded,      'Home'),
+      (Icons.bar_chart_rounded, 'Reports'),
+      (Icons.smart_toy_rounded, 'AI Doctor'),
+      (Icons.favorite_rounded,  'Health'),
+      (Icons.person_rounded,    'Profile'),
     ];
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
@@ -155,8 +151,10 @@ class _HomeScreenState extends State<HomeScreen>
         color: Colors.white,
         borderRadius: BorderRadius.circular(32),
         boxShadow: [
-          BoxShadow(color: kTeal.withValues(alpha: 0.12),
-              blurRadius: 24, offset: const Offset(0, 6)),
+          BoxShadow(
+              color: kTeal.withValues(alpha: 0.12),
+              blurRadius: 24,
+              offset: const Offset(0, 6)),
         ],
       ),
       child: Row(
@@ -169,7 +167,8 @@ class _HomeScreenState extends State<HomeScreen>
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 300),
               curve: Curves.easeOutCubic,
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
               decoration: BoxDecoration(
                 color: sel ? kTeal : Colors.transparent,
                 borderRadius: BorderRadius.circular(20),
@@ -184,7 +183,8 @@ class _HomeScreenState extends State<HomeScreen>
                 ),
                 const SizedBox(height: 3),
                 Text(items[i].$2,
-                    style: TextStyle(fontSize: 10,
+                    style: TextStyle(
+                        fontSize: 10,
                         fontWeight: FontWeight.w600,
                         color: sel ? Colors.white : kTextGrey)),
               ]),
@@ -232,7 +232,8 @@ class _HomeScreenState extends State<HomeScreen>
       padding: const EdgeInsets.only(top: 16),
       child: Row(children: [
         Container(
-          width: 44, height: 44,
+          width: 44,
+          height: 44,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             border: Border.all(color: kTeal, width: 2),
@@ -242,19 +243,25 @@ class _HomeScreenState extends State<HomeScreen>
         ),
         const SizedBox(width: 10),
         const Text('MediGuardian AI',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,
-                color: kTeal, letterSpacing: -0.3)),
+            style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: kTeal,
+                letterSpacing: -0.3)),
         const Spacer(),
         ScaleTransition(
           scale: _pulseAnim,
           child: Container(
-            width: 46, height: 46,
+            width: 46,
+            height: 46,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: kTealLight,
-              border: Border.all(color: kTeal.withValues(alpha: 0.4), width: 1.5),
+              border: Border.all(
+                  color: kTeal.withValues(alpha: 0.4), width: 1.5),
             ),
-            child: const Icon(Icons.wifi_tethering_rounded, color: kTeal, size: 22),
+            child: const Icon(Icons.wifi_tethering_rounded,
+                color: kTeal, size: 22),
           ),
         ),
       ]),
@@ -264,20 +271,30 @@ class _HomeScreenState extends State<HomeScreen>
   // ── Greeting ─────────────────────────────
   Widget _buildGreeting() {
     final now = DateTime.now();
-    final days   = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-    final months = ['Jan','Feb','Mar','Apr','May','Jun',
-                    'Jul','Aug','Sep','Oct','Nov','Dec'];
-    final dateStr = '${days[now.weekday-1]}, ${months[now.month-1]} ${now.day}';
+    final days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    final months = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    ];
+    final dateStr =
+        '${days[now.weekday - 1]}, ${months[now.month - 1]} ${now.day}';
     String greeting = 'Good morning.';
     if (now.hour >= 12 && now.hour < 17) greeting = 'Good afternoon.';
     if (now.hour >= 17) greeting = 'Good evening.';
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(dateStr, style: const TextStyle(fontSize: 13, color: kTextGrey,
-          fontWeight: FontWeight.w500)),
+      Text(dateStr,
+          style: const TextStyle(
+              fontSize: 13,
+              color: kTextGrey,
+              fontWeight: FontWeight.w500)),
       const SizedBox(height: 4),
       Text(greeting,
-          style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w800,
-              color: kTextDark, letterSpacing: -0.5, height: 1.1)),
+          style: const TextStyle(
+              fontSize: 32,
+              fontWeight: FontWeight.w800,
+              color: kTextDark,
+              letterSpacing: -0.5,
+              height: 1.1)),
     ]);
   }
 
@@ -289,26 +306,35 @@ class _HomeScreenState extends State<HomeScreen>
         color: kCardBg,
         borderRadius: BorderRadius.circular(28),
         boxShadow: [
-          BoxShadow(color: kTeal.withValues(alpha: 0.08),
-              blurRadius: 20, offset: const Offset(0, 4)),
+          BoxShadow(
+              color: kTeal.withValues(alpha: 0.08),
+              blurRadius: 20,
+              offset: const Offset(0, 4)),
         ],
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        // Title row
         Row(children: [
           const Text('AI\nHealth\nScore',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800,
-                  color: kTextDark, height: 1.2)),
+              style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  color: kTextDark,
+                  height: 1.2)),
           const SizedBox(width: 12),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            padding:
+                const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
-              color: kTealLight, borderRadius: BorderRadius.circular(12)),
+                color: kTealLight,
+                borderRadius: BorderRadius.circular(12)),
             child: const Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(Icons.trending_up_rounded, color: kTeal, size: 16),
               SizedBox(width: 4),
-              Text('+3%', style: TextStyle(color: kTeal,
-                  fontWeight: FontWeight.bold, fontSize: 13)),
+              Text('+3%',
+                  style: TextStyle(
+                      color: kTeal,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13)),
             ]),
           ),
         ]),
@@ -320,22 +346,36 @@ class _HomeScreenState extends State<HomeScreen>
             animation: _ringAnim,
             builder: (_, __) {
               final score = (_ringAnim.value / 0.94 * 94).round();
-              return SizedBox(width: 190, height: 190,
+              return SizedBox(
+                width: 190,
+                height: 190,
                 child: Stack(alignment: Alignment.center, children: [
-                  const SizedBox.expand(child: CustomPaint(
-                    painter: _ArcPainter(value: 1.0,
-                        color: Color(0xFFDDF3EE), strokeWidth: 16))),
-                  SizedBox.expand(child: CustomPaint(
-                    painter: _ArcPainter(value: _ringAnim.value,
-                        color: kTeal, strokeWidth: 16))),
+                  const SizedBox.expand(
+                      child: CustomPaint(
+                          painter: _ArcPainter(
+                              value: 1.0,
+                              color: Color(0xFFDDF3EE),
+                              strokeWidth: 16))),
+                  SizedBox.expand(
+                      child: CustomPaint(
+                          painter: _ArcPainter(
+                              value: _ringAnim.value,
+                              color: kTeal,
+                              strokeWidth: 16))),
                   Column(mainAxisSize: MainAxisSize.min, children: [
                     Text('$score',
-                      style: const TextStyle(fontSize: 56,
-                          fontWeight: FontWeight.w900, color: kTeal, height: 1)),
+                        style: const TextStyle(
+                            fontSize: 56,
+                            fontWeight: FontWeight.w900,
+                            color: kTeal,
+                            height: 1)),
                     const SizedBox(height: 4),
                     const Text('OPTIMAL',
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700,
-                          color: kTextGrey, letterSpacing: 2)),
+                        style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: kTextGrey,
+                            letterSpacing: 2)),
                   ]),
                 ]),
               );
@@ -349,48 +389,70 @@ class _HomeScreenState extends State<HomeScreen>
   // ── Medicine Reminder ────────────────────
   Widget _buildMedicineReminder() {
     return _StaggerItem(
-      controller: _staggerCtrl, index: 0,
+      controller: _staggerCtrl,
+      index: 0,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        padding:
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
         decoration: BoxDecoration(
           color: kCardBg,
           borderRadius: BorderRadius.circular(24),
-          boxShadow: [BoxShadow(color: kTeal.withValues(alpha: 0.07),
-              blurRadius: 16, offset: const Offset(0, 3))],
+          boxShadow: [
+            BoxShadow(
+                color: kTeal.withValues(alpha: 0.07),
+                blurRadius: 16,
+                offset: const Offset(0, 3))
+          ],
         ),
         child: Row(children: [
           Container(
-            width: 54, height: 54,
+            width: 54,
+            height: 54,
             decoration: BoxDecoration(
-              color: kTeal, borderRadius: BorderRadius.circular(16)),
-            child: const Center(child: Text('pill',
-                style: TextStyle(color: Colors.white,
-                    fontSize: 12, fontWeight: FontWeight.w700))),
+                color: kTeal,
+                borderRadius: BorderRadius.circular(16)),
+            child: const Center(
+                child: Text('pill',
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700))),
           ),
           const SizedBox(width: 14),
-          const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Lisinopril 10mg',
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800,
-                    color: kTextDark)),
-              SizedBox(height: 3),
-              Text('Take with water',
-                style: TextStyle(fontSize: 13, color: kTextGrey)),
-            ],
-          )),
+          const Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Lisinopril 10mg',
+                    style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                        color: kTextDark)),
+                SizedBox(height: 3),
+                Text('Take with water',
+                    style: TextStyle(fontSize: 13, color: kTextGrey)),
+              ],
+            ),
+          ),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
             const Text('14:00',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900,
-                  color: kRed)),
+                style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w900,
+                    color: kRed)),
             const SizedBox(height: 2),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
-                color: kRed.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(8)),
+                  color: kRed.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(8)),
               child: const Text('IN 30 MINS',
-                style: TextStyle(fontSize: 10, color: kRed,
-                    fontWeight: FontWeight.w700, letterSpacing: 0.4)),
+                  style: TextStyle(
+                      fontSize: 10,
+                      color: kRed,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.4)),
             ),
           ]),
         ]),
@@ -400,26 +462,50 @@ class _HomeScreenState extends State<HomeScreen>
 
   // ── Quick Actions ────────────────────────
   Widget _buildQuickActions() {
-    const actions = [
-      (Icons.smart_toy_rounded,         'AI DOCTOR'),
-      (Icons.document_scanner_rounded,  'SCANNER'),
-      (Icons.description_rounded,       'REPORTS'),
-    ];
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const Text('Quick Actions',
-        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800,
-            color: kTextDark)),
-      const SizedBox(height: 12),
-      Row(children: List.generate(3, (i) => Expanded(
-        child: Padding(
-          padding: EdgeInsets.only(right: i < 2 ? 10 : 0),
-          child: _StaggerItem(
-            controller: _staggerCtrl, index: i + 1,
-            child: _ActionTile(icon: actions[i].$1, label: actions[i].$2),
-          ),
+   final actions = [
+  (Icons.smart_toy_rounded, 'AI DOCTOR'),
+  (Icons.document_scanner_rounded, 'SCANNER'),
+  (Icons.restaurant_rounded, 'DIET PLAN'),
+];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Quick Actions',
+            style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w800,
+                color: kTextDark)),
+        const SizedBox(height: 12),
+        Row(
+         children: List.generate(actions.length, (i) {
+            return Expanded(
+              child: Padding(
+                padding: EdgeInsets.only(right: i < 2 ? 10 : 0),
+                child: _StaggerItem(
+                  controller: _staggerCtrl,
+                  index: i + 1,
+                  child: GestureDetector(
+                    onTap: () {       
+                      if (i == 0) {
+                          ctrl.changeTab(2); // AI Doctor
+                        } else if (i == 1) {
+                          ctrl.changeTab(1); // Reports/Scanner
+                        } else if (i == 2) {
+                        Get.to(() => const DietDashboard());
+                        }
+                      },
+                    child: _ActionTile(
+                      icon: actions[i].$1,
+                      label: actions[i].$2,
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }),
         ),
-      ))),
-    ]);
+      ],
+    );
   }
 
   // ── Vitals ───────────────────────────────
@@ -429,27 +515,37 @@ class _HomeScreenState extends State<HomeScreen>
       (Icons.water_drop_rounded,      '1.2L', 'WATER', 0.48),
       (Icons.nightlight_round,        '7H',   'SLEEP', 0.875),
     ];
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const Text("Today's Vitals",
-        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800,
-            color: kTextDark)),
-      const SizedBox(height: 12),
-      Row(children: List.generate(3, (i) => Expanded(
-        child: Padding(
-          padding: EdgeInsets.only(right: i < 2 ? 10 : 0),
-          child: _StaggerItem(
-            controller: _staggerCtrl, index: i + 4,
-            child: _VitalCard(
-              icon: vitals[i].$1,
-              value: vitals[i].$2,
-              label: vitals[i].$3,
-              progress: vitals[i].$4,
-              ringCtrl: _ringCtrl,
-            ),
-          ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text("Today's Vitals",
+            style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w800,
+                color: kTextDark)),
+        const SizedBox(height: 12),
+        Row(
+          children: List.generate(3, (i) {
+            return Expanded(
+              child: Padding(
+                padding: EdgeInsets.only(right: i < 2 ? 10 : 0),
+                child: _StaggerItem(
+                  controller: _staggerCtrl,
+                  index: i + 4,
+                  child: _VitalCard(
+                    icon: vitals[i].$1,
+                    value: vitals[i].$2,
+                    label: vitals[i].$3,
+                    progress: vitals[i].$4,
+                    ringCtrl: _ringCtrl,
+                  ),
+                ),
+              ),
+            );
+          }),
         ),
-      ))),
-    ]);
+      ],
+    );
   }
 }
 
@@ -511,12 +607,14 @@ class _StaggerItem extends StatelessWidget {
     final start = (index * 0.1).clamp(0.0, 0.6);
     final end   = (start + 0.4).clamp(0.0, 1.0);
 
-    final fade = Tween<double>(begin: 0, end: 1).animate(
-        CurvedAnimation(parent: controller,
-            curve: Interval(start, end, curve: Curves.easeOut)));
+    final fade = Tween<double>(begin: 0, end: 1).animate(CurvedAnimation(
+        parent: controller,
+        curve: Interval(start, end, curve: Curves.easeOut)));
     final slide = Tween<Offset>(
-        begin: const Offset(0, 0.25), end: Offset.zero,
-    ).animate(CurvedAnimation(parent: controller,
+      begin: const Offset(0, 0.25),
+      end: Offset.zero,
+    ).animate(CurvedAnimation(
+        parent: controller,
         curve: Interval(start, end, curve: Curves.easeOutCubic)));
 
     return FadeTransition(
@@ -544,19 +642,23 @@ class _ActionTileState extends State<_ActionTile>
   @override
   void initState() {
     super.initState();
-    _tap = AnimationController(vsync: this,
+    _tap = AnimationController(
+        vsync: this,
         duration: const Duration(milliseconds: 100),
         reverseDuration: const Duration(milliseconds: 200));
   }
 
   @override
-  void dispose() { _tap.dispose(); super.dispose(); }
+  void dispose() {
+    _tap.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTapDown: (_) => _tap.forward(),
-      onTapUp:   (_) => _tap.reverse(),
+      onTapUp: (_) => _tap.reverse(),
       onTapCancel: () => _tap.reverse(),
       child: ScaleTransition(
         scale: Tween<double>(begin: 1, end: 0.93).animate(
@@ -571,9 +673,11 @@ class _ActionTileState extends State<_ActionTile>
             Icon(widget.icon, color: kTeal, size: 28),
             const SizedBox(height: 8),
             Text(widget.label,
-                style: const TextStyle(fontSize: 10,
+                style: const TextStyle(
+                    fontSize: 10,
                     fontWeight: FontWeight.w700,
-                    color: kTeal, letterSpacing: 0.5)),
+                    color: kTeal,
+                    letterSpacing: 0.5)),
           ]),
         ),
       ),
@@ -605,27 +709,41 @@ class _VitalCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: kCardBg,
         borderRadius: BorderRadius.circular(22),
-        boxShadow: [BoxShadow(color: kTeal.withValues(alpha: 0.07),
-            blurRadius: 14, offset: const Offset(0, 3))],
+        boxShadow: [
+          BoxShadow(
+              color: kTeal.withValues(alpha: 0.07),
+              blurRadius: 14,
+              offset: const Offset(0, 3))
+        ],
       ),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        SizedBox(width: 56, height: 48,
+        SizedBox(
+          width: 56,
+          height: 48,
           child: AnimatedBuilder(
             animation: ringCtrl,
             builder: (_, __) => CustomPaint(
               painter: _ArcPainter(
                   value: ringCtrl.value * progress,
-                  color: kTeal, strokeWidth: 5),
+                  color: kTeal,
+                  strokeWidth: 5),
               child: Center(child: Icon(icon, color: kTeal, size: 20)),
             ),
           ),
         ),
         const SizedBox(height: 10),
-        Text(value, style: const TextStyle(fontSize: 20,
-            fontWeight: FontWeight.w900, color: kTextDark)),
+        Text(value,
+            style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w900,
+                color: kTextDark)),
         const SizedBox(height: 3),
-        Text(label, style: const TextStyle(fontSize: 10, color: kTextGrey,
-            fontWeight: FontWeight.w600, letterSpacing: 0.8)),
+        Text(label,
+            style: const TextStyle(
+                fontSize: 10,
+                color: kTextGrey,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.8)),
       ]),
     );
   }

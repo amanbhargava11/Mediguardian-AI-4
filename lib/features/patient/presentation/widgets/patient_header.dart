@@ -39,7 +39,7 @@ class PatientHeader extends StatelessWidget {
               const SizedBox(height: 4),
 
               Text(
-                'Aman Bhargava',
+                'Khushi Chouhan',
                 style:
                     AppTextStyles.headlineMedium,
               ),

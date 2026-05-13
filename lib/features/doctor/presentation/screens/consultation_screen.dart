@@ -64,7 +64,7 @@ class ConsultationScreen
                                 .start,
                         children: [
                           Text(
-                            'Aman Bhargava',
+                            'Khushi Chouhan',
                             style:
                                 AppTextStyles
                                     .headlineMedium

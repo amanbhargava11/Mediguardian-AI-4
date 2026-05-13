@@ -18,7 +18,7 @@ class AIChatController extends GetxController {
     {
       'isUser': false,
       'message':
-          'Hello Aman 👋 I’m your AI healthcare assistant. How can I help you today?',
+          'Hello Khushi Chouhan 👋 I’m your AI healthcare assistant. How can I help you today?',
       'time': '09:40 AM',
     },
   ].obs;

@@ -1,180 +1,216 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../core/theme/gradients.dart';
-import '../../../../core/theme/text_styles.dart';
-import '../../../../shared/widgets/cards/glass_card.dart';
-import '../../controller/yoga_controller.dart';
-import '../widgets/breathing_indicator.dart';
-import '../widgets/progress_chart.dart';
-import '../widgets/yoga_pose_card.dart';
-import 'progress_tracker_screen.dart';
-import 'workout_session_screen.dart';
-import 'yoga_plan_screen.dart';
+class HealthInputDialog extends StatefulWidget {
+  final Function(String healthStatus, List<String> diseases, String fitnessLevel)
+      onSubmit;
 
-class YogaDashboard extends StatelessWidget {
-  const YogaDashboard({super.key});
+  const HealthInputDialog({
+    super.key,
+    required this.onSubmit,
+  });
+
+  @override
+  State<HealthInputDialog> createState() => _HealthInputDialogState();
+}
+
+class _HealthInputDialogState extends State<HealthInputDialog> {
+  final _healthController = TextEditingController();
+  final List<String> _selectedDiseases = [];
+  String _selectedLevel = 'Beginner';
+
+  final List<String> commonConditions = [
+    'Back Pain',
+    'Anxiety',
+    'Stress',
+    'Diabetes',
+    'Hypertension',
+    'Arthritis',
+    'Asthma',
+    'Thyroid',
+    'Obesity',
+    'Insomnia',
+    'Migraine',
+    'Depression',
+  ];
 
   @override
   Widget build(BuildContext context) {
-    final controller =
-        Get.put(YogaController());
-
-    return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: AppGradients
-              .softBackgroundGradient,
+    return Dialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Container(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(context).size.height * 0.8,
         ),
-        child: SafeArea(
-          child: SingleChildScrollView(
-            padding:
-                const EdgeInsets.all(22),
-            child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                Text(
-                  'Yoga & Wellness',
-                  style:
-                      AppTextStyles
-                          .headlineMedium,
-                ),
-
-                const SizedBox(height: 28),
-
-                GlassCard(
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment:
-                              CrossAxisAlignment
-                                  .start,
-                          children: [
-                            Text(
-                              'AI Wellness Insight',
-                              style:
-                                  AppTextStyles
-                                      .titleLarge,
-                            ),
-
-                            const SizedBox(
-                              height: 12,
-                            ),
-
-                            Text(
-                              'Daily meditation and breathing exercises can reduce stress levels significantly.',
-                              style:
-                                  AppTextStyles
-                                      .bodyLarge,
-                            ),
-                          ],
+                const Icon(Icons.psychology, color: Colors.deepPurple),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: const [
+                      Text(
+                        'AI Health Assessment',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
-
-                      const Icon(
-                        Icons
-                            .auto_awesome_rounded,
+                      Text(
+                        'Get personalized recommendations',
+                        style: TextStyle(fontSize: 12, color: Colors.grey),
                       ),
                     ],
                   ),
                 ),
-
-                const SizedBox(height: 30),
-
-                const Center(
-                  child:
-                      BreathingIndicator(),
+                IconButton(
+                  icon: const Icon(Icons.close),
+                  onPressed: () => Get.back(),
                 ),
-
-                const SizedBox(height: 30),
-
-                Row(
+              ],
+            ),
+            const SizedBox(height: 20),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: () {
-                          Get.to(
-                            () =>
-                                const YogaPlanScreen(),
-                          );
-                        },
-                        child:
-                            const Text('Yoga Plans'),
-                      ),
+                    const Text(
+                      'Health Status',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, fontSize: 14),
                     ),
-
-                    const SizedBox(width: 18),
-
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: () {
-                          Get.to(
-                            () =>
-                                const WorkoutSessionScreen(),
-                          );
-                        },
-                        child:
-                            const Text(
-                          'Start Session',
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: _healthController,
+                      decoration: InputDecoration(
+                        hintText: 'E.g., Generally healthy...',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
                         ),
                       ),
+                      maxLines: 2,
+                    ),
+                    const SizedBox(height: 20),
+                    const Text(
+                      'Fitness Level',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, fontSize: 14),
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        _buildLevelButton('Beginner', Colors.green),
+                        const SizedBox(width: 8),
+                        _buildLevelButton('Intermediate', Colors.orange),
+                        const SizedBox(width: 8),
+                        _buildLevelButton('Advanced', Colors.red),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    const Text(
+                      'Health Conditions',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, fontSize: 14),
+                    ),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: commonConditions.map((condition) {
+                        final isSelected =
+                            _selectedDiseases.contains(condition);
+                        return FilterChip(
+                          label: Text(condition),
+                          selected: isSelected,
+                          onSelected: (selected) {
+                            setState(() {
+                              if (selected) {
+                                _selectedDiseases.add(condition);
+                              } else {
+                                _selectedDiseases.remove(condition);
+                              }
+                            });
+                          },
+                          selectedColor: Colors.deepPurple.shade100,
+                          checkmarkColor: Colors.deepPurple,
+                        );
+                      }).toList(),
                     ),
                   ],
                 ),
-
-                const SizedBox(height: 30),
-
-                Text(
-                  'Recommended Plans',
-                  style:
-                      AppTextStyles.titleLarge,
+              ),
+            ),
+            const SizedBox(height: 20),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  Get.back();
+                  widget.onSubmit(
+                    _healthController.text.isEmpty
+                        ? 'No specific concerns'
+                        : _healthController.text,
+                    _selectedDiseases,
+                    _selectedLevel,
+                  );
+                },
+                icon: const Icon(Icons.auto_awesome),
+                label: const Text('Get Recommendations'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.deepPurple,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
-                const SizedBox(height: 18),
-
-                Obx(
-                  () => Column(
-                    children:
-                        controller
-                            .yogaPlans
-                            .map(
-                              (plan) =>
-                                  YogaPoseCard(
-                                title: plan['title'] ?? '',
-
-                                duration: plan['duration'] ?? '',
-
-                                level: plan['level'] ?? '',
-                              ),
-                            )
-                            .toList(),
-                  ),
-                ),
-
-                const SizedBox(height: 30),
-
-                ElevatedButton(
-                  onPressed: () {
-                    Get.to(
-                      () =>
-                          const ProgressTrackerScreen(),
-                    );
-                  },
-                  child: const Text(
-                    'View Progress',
-                  ),
-                ),
-
-                const SizedBox(height: 30),
-
-                const ProgressChart(),
-              ],
+  Widget _buildLevelButton(String level, Color color) {
+    final isSelected = _selectedLevel == level;
+    return Expanded(
+      child: GestureDetector(
+        onTap: () => setState(() => _selectedLevel = level),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          decoration: BoxDecoration(
+            color: isSelected ? color : Colors.grey[200],
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: color,
+              width: isSelected ? 2 : 1,
+            ),
+          ),
+          child: Center(
+            child: Text(
+              level,
+              style: TextStyle(
+                color: isSelected ? Colors.white : color,
+                fontWeight: FontWeight.bold,
+                fontSize: 12,
+              ),
             ),
           ),
         ),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    _healthController.dispose();
+    super.dispose();
   }
 }

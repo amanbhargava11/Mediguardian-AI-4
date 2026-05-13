@@ -25,7 +25,7 @@ class HomeHeader extends StatelessWidget {
               const SizedBox(height: 6),
 
               Text(
-                'Aman Bhargava',
+                'Khushi Chouhan',
                 style:
                     AppTextStyles.headlineMedium.copyWith(
                   fontSize: 30,

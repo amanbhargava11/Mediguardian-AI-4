@@ -309,7 +309,7 @@ class _ProfileScreenState extends State<ProfileScreen>
             const SizedBox(height: 18),
 
             Text(
-              'Aman Bhargava',
+              'Khushi Chouhan',
               style: GoogleFonts.epilogue(
                 fontSize: 24,
                 fontWeight: FontWeight.w800,

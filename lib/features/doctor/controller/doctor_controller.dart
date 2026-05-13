@@ -10,7 +10,7 @@ class DoctorController extends GetxController {
   final RxList<Map<String, dynamic>>
       appointments = [
     {
-      'patient': 'Aman Bhargava',
+      'patient': 'Khushi Chouhan',
       'time': '10:00 AM',
       'status': 'Confirmed',
     },

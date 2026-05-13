@@ -33,7 +33,7 @@ class ProfileHeader
         const SizedBox(height: 20),
 
         Text(
-          'Aman Bhargava',
+          'Khushi Chouhan',
           style:
               AppTextStyles.headlineMedium,
         ),
