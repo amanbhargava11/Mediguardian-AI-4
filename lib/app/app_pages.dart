@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../features/ai_chat/presentation/screens/ai_chat_screen.dart';
@@ -115,7 +116,11 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.yoga,
-      page: () => const YogaDashboard(),
+      page: () => const Scaffold(
+  body: Center(
+    child: Text("Yoga Dashboard"),
+  ),
+),
       transition: Transition.rightToLeft,
     ),
     GetPage(
