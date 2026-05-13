@@ -1,0 +1,33 @@
+import 'package:get/get.dart';
+
+class YogaController extends GetxController {
+  final RxInt caloriesBurned = 420.obs;
+
+  final RxInt streak = 12.obs;
+
+  final RxDouble sessionProgress = 0.42.obs;
+
+  final RxBool isPaused = false.obs;
+
+  final RxList<Map<String, dynamic>> yogaPlans = [
+    {
+      'title': 'Morning Relax Flow',
+      'duration': '20 min',
+      'level': 'Beginner',
+    },
+    {
+      'title': 'Stress Relief Yoga',
+      'duration': '35 min',
+      'level': 'Intermediate',
+    },
+    {
+      'title': 'Advanced Flexibility',
+      'duration': '50 min',
+      'level': 'Advanced',
+    },
+  ].obs;
+
+  void togglePause() {
+    isPaused.value = !isPaused.value;
+  }
+}

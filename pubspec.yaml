@@ -1,0 +1,76 @@
+name: mediguardian_ai
+description: MediGuardian AI — Your Personal Health Guardian
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.6
+  get: ^4.6.6
+  dio: ^5.4.0
+
+  google_fonts: ^6.2.1
+  flutter_animate: ^4.5.0
+  lottie: ^3.1.0
+  flutter_svg: ^2.0.9
+  cached_network_image: ^3.3.1
+  shimmer: ^3.0.0
+  fl_chart: ^0.67.0
+
+  shared_preferences: ^2.2.2
+  flutter_local_notifications: ^17.1.1
+  permission_handler: ^11.3.0
+  connectivity_plus: ^6.0.2
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^3.0.0
+  mockito: ^5.4.4
+  build_runner: ^2.4.8
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/animations/
+    - assets/images/splash/
+    - assets/images/onboarding/
+    - assets/images/auth/
+    - assets/images/banners/
+    - assets/images/doctor/
+    - assets/images/patient/
+    - assets/images/yoga/
+    - assets/images/diet/
+    - assets/images/placeholders/
+    - assets/icons/bottom_nav/
+    - assets/icons/health/
+    - assets/icons/scanner/
+    - assets/icons/ai/
+    - assets/icons/doctor/
+    - assets/icons/settings/
+    - assets/svg/
+    - assets/sounds/notifications/
+    - assets/sounds/meditation/
+
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/fonts/poppins/Poppins/Poppins-Regular.ttf
+
+        - asset: assets/fonts/fonts/poppins/Poppins/Poppins-Medium.ttf
+          weight: 500
+
+        - asset: assets/fonts/fonts/poppins/Poppins/Poppins-SemiBold.ttf
+          weight: 600
+
+        - asset: assets/fonts/fonts/poppins/Poppins/Poppins-Bold.ttf
+          weight: 700
