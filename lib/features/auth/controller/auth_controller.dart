@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../app/app_routes.dart';
+import '../../../core/services/auth_service.dart';
 
 class AuthController extends GetxController {
+  final AuthService _authService =
+    AuthService();
 
   // LOGIN CONTROLLERS
   final loginEmailController = TextEditingController();
@@ -31,51 +34,148 @@ class AuthController extends GetxController {
   // ─────────────────────────────────────────────
   // LOGIN — role check karke navigate karo
   // ─────────────────────────────────────────────
-  Future<void> login() async {
-    try {
-      isLoading.value = true;
+ Future<void> login() async {
 
-      await Future.delayed(const Duration(seconds: 1));
+  try {
 
-      // ── Role check ──
-      // Abhi email se role detect kar rahe hain (demo ke liye)
-      // Baad mein Firebase se real role aayega
-      final email = loginEmailController.text.trim().toLowerCase();
+    isLoading.value = true;
 
-      if (email.contains('doctor') ||
-          selectedRole.value == 'doctor') {
-        // ── Doctor login ──
-        Get.offAllNamed(AppRoutes.doctorDashboard);
-      } else {
-        // ── Patient login ──
-        Get.offAllNamed(AppRoutes.home);
-      }
+    final email =
+        loginEmailController.text.trim();
 
-    } catch (e) {
-      Get.snackbar('Login Failed', e.toString());
-    } finally {
-      isLoading.value = false;
+    final password =
+        loginPasswordController.text.trim();
+
+    // VALIDATION
+    if (email.isEmpty ||
+        password.isEmpty) {
+
+      Get.snackbar(
+        'Error',
+        'Please fill all fields',
+      );
+
+      return;
     }
+
+    // FIREBASE LOGIN
+    await _authService.login(
+      email: email,
+      password: password,
+    );
+
+    Get.snackbar(
+      'Success',
+      'Login Successful',
+    );
+
+    // ROLE CHECK
+    if (email.contains('doctor') ||
+        selectedRole.value == 'doctor') {
+
+      Get.offAllNamed(
+        AppRoutes.doctorDashboard,
+      );
+
+    } else {
+
+      Get.offAllNamed(
+        AppRoutes.home,
+      );
+    }
+
+  } catch (e) {
+
+    Get.snackbar(
+      'Login Failed',
+      e.toString(),
+    );
+
+  } finally {
+
+    isLoading.value = false;
   }
+}
 
   // ─────────────────────────────────────────────
   // SIGNUP — role argument se aayega
   // ─────────────────────────────────────────────
-  Future<void> signup() async {
-    try {
-      isLoading.value = true;
+ Future<void> signup() async {
 
-      await Future.delayed(const Duration(seconds: 1));
+  try {
 
-      Get.toNamed(AppRoutes.otp);
+    isLoading.value = true;
 
-    } catch (e) {
-      Get.snackbar('Signup Failed', e.toString());
-    } finally {
-      isLoading.value = false;
+    final email =
+        signupEmailController.text.trim();
+
+    final password =
+        signupPasswordController.text.trim();
+
+    final confirmPassword =
+        signupConfirmPasswordController.text.trim();
+
+    // VALIDATION
+    if (email.isEmpty ||
+        password.isEmpty ||
+        confirmPassword.isEmpty) {
+
+      Get.snackbar(
+        'Error',
+        'Please fill all fields',
+      );
+
+      return;
     }
-  }
 
+    // PASSWORD CHECK
+    if (password != confirmPassword) {
+
+      Get.snackbar(
+        'Error',
+        'Passwords do not match',
+      );
+
+      return;
+    }
+
+    // FIREBASE SIGNUP
+    await _authService.signup(
+      email: email,
+      password: password,
+    );
+
+    Get.snackbar(
+      'Success',
+      'Account Created Successfully',
+    );
+
+    // NAVIGATION
+    if (selectedRole.value == 'doctor') {
+
+      Get.offAllNamed(
+        AppRoutes.doctorDashboard,
+      );
+
+    } else {
+
+      Get.offAllNamed(
+        AppRoutes.home,
+      );
+    }
+
+  } catch (e) {
+
+    Get.snackbar(
+      'Signup Failed',
+      e.toString(),
+    );
+
+  } finally {
+
+    isLoading.value = false;
+  }
+}
   // FORGOT PASSWORD
   Future<void> forgotPassword() async {
     Get.snackbar('Success', 'Password reset feature disabled');
@@ -99,10 +199,31 @@ class AuthController extends GetxController {
   }
 
   // LOGOUT
-  Future<void> logout() async {
-    selectedRole.value = 'patient'; // reset
-    Get.offAllNamed(AppRoutes.login);
+Future<void> logout() async {
+
+  try {
+
+    await _authService.logout();
+
+    selectedRole.value = 'patient';
+
+    Get.offAllNamed(
+      AppRoutes.login,
+    );
+
+    Get.snackbar(
+      'Success',
+      'Logged out successfully',
+    );
+
+  } catch (e) {
+
+    Get.snackbar(
+      'Logout Failed',
+      e.toString(),
+    );
   }
+}
 
   @override
   void onClose() {

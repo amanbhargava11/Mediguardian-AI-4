@@ -8,12 +8,17 @@ import 'app_routes.dart';
 
 class MediGuardianApp
     extends StatelessWidget {
+
+  final bool isLoggedIn;
+
   const MediGuardianApp({
     super.key,
+    required this.isLoggedIn,
   });
 
   @override
   Widget build(BuildContext context) {
+
     return GetMaterialApp(
       debugShowCheckedModeBanner:
           false,
@@ -24,7 +29,9 @@ class MediGuardianApp
           InitialBinding(),
 
       initialRoute:
-          AppRoutes.splash,
+          isLoggedIn
+              ? AppRoutes.home
+              : AppRoutes.login,
 
       getPages: AppPages.pages,
 
