@@ -1,48 +1,20 @@
 import 'package:get/get.dart';
+import '../services/auth_service.dart';
+import '../../features/auth/controller/auth_controller.dart';
 
 class InitialBinding extends Bindings {
-
   @override
   void dependencies() {
+    // Pehle Service register karo
+    Get.put<AuthService>(
+      AuthService(),
+      permanent: true,
+    );
 
-    // Firebase services disabled temporarily
-
+    // Phir Controller register karo
+    Get.put<AuthController>(
+      AuthController(),
+      permanent: true,
+    );
   }
 }
-
-
-
-
-
-
-// import 'package:get/get.dart';
-
-// import '../services/auth_service.dart';
-// import '../services/firestore_service.dart';
-// import '../services/notification_service.dart';
-// import '../services/storage_service.dart';
-
-// class InitialBinding extends Bindings {
-//   @override
-//   void dependencies() {
-//     Get.put<AuthService>(
-//       AuthService(),
-//       permanent: true,
-//     );
-
-//     Get.put<FirestoreService>(
-//       FirestoreService(),
-//       permanent: true,
-//     );
-
-//     Get.put<StorageService>(
-//       StorageService(),
-//       permanent: true,
-//     );
-
-//     Get.put<NotificationService>(
-//       NotificationService(),
-//       permanent: true,
-//     );
-//   }
-// }

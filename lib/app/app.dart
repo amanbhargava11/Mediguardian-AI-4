@@ -6,40 +6,25 @@ import '../core/theme/app_theme.dart';
 import 'app_pages.dart';
 import 'app_routes.dart';
 
-class MediGuardianApp
-    extends StatelessWidget {
-
-  final bool isLoggedIn;
-
-  const MediGuardianApp({
-    super.key,
-    required this.isLoggedIn,
-  });
+class MediGuardianApp extends StatelessWidget {
+  const MediGuardianApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-
     return GetMaterialApp(
-      debugShowCheckedModeBanner:
-          false,
+      debugShowCheckedModeBanner: false,
 
       title: 'MediGuardian AI',
 
-      initialBinding:
-          InitialBinding(),
+      initialBinding: InitialBinding(),
 
-      initialRoute:
-          isLoggedIn
-              ? AppRoutes.home
-              : AppRoutes.login,
+      // ✅ Splash har baar open hone par
+      initialRoute: AppRoutes.splash,
 
       getPages: AppPages.pages,
 
       theme: AppTheme.lightTheme,
-
-      darkTheme:
-          AppTheme.darkTheme,
-
+      darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.system,
     );
   }

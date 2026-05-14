@@ -4,6 +4,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:get/get.dart';
+import '../../../auth/controller/auth_controller.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -14,6 +17,9 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen>
     with TickerProviderStateMixin {
+      
+   String userName = 'Loading...';
+
   late AnimationController _orbitController;
   late AnimationController _pulseController;
   late AnimationController _staggerController;
@@ -28,6 +34,7 @@ class _ProfileScreenState extends State<ProfileScreen>
   @override
   void initState() {
     super.initState();
+    fetchUserData();
 
     _orbitController = AnimationController(
       vsync: this,
@@ -187,6 +194,34 @@ class _ProfileScreenState extends State<ProfileScreen>
     );
   }
 
+Future<void> fetchUserData() async {
+
+  try {
+
+    final email =
+        FirebaseAuth.instance.currentUser?.email;
+
+    if (email == null) return;
+
+    final response =
+        await Supabase.instance.client
+            .from('user')
+            .select()
+            .eq('email', email)
+            .single();
+
+    setState(() {
+
+      userName =
+          response['name'] ?? 'User';
+
+    });
+
+  } catch (e) {
+
+    print(e);
+  }
+}
   // ─────────────────────────────────────────────
   // TOP BAR
   // ─────────────────────────────────────────────
@@ -309,7 +344,10 @@ class _ProfileScreenState extends State<ProfileScreen>
             const SizedBox(height: 18),
 
             Text(
-              'Khushi Chouhan',
+  FirebaseAuth.instance.currentUser?.email
+          ?.split('@')
+          .first ??
+      'User',
               style: GoogleFonts.epilogue(
                 fontSize: 24,
                 fontWeight: FontWeight.w800,
@@ -703,7 +741,9 @@ class _ProfileScreenState extends State<ProfileScreen>
   // ─────────────────────────────────────────────
   Widget _buildLogoutButton() {
     return GestureDetector(
-      onTap: () {},
+              onTap: () {
+          Get.find<AuthController>().logout();
+        },
       child: _glassContainer(
         padding: const EdgeInsets.all(16),
         child: Row(

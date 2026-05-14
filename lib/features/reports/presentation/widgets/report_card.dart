@@ -4,7 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../shared/widgets/cards/glass_card.dart';
 
-class ReportCard extends StatelessWidget {
+class ReportCard extends StatefulWidget {
   final String title;
   final String date;
   final String type;
@@ -21,127 +21,115 @@ class ReportCard extends StatelessWidget {
   });
 
   @override
+  State<ReportCard> createState() => _ReportCardState();
+}
+
+class _ReportCardState extends State<ReportCard> {
+  bool _isPressed = false;
+
+  @override
   Widget build(BuildContext context) {
-    return GlassCard(
-      onTap: onTap,
-      margin: const EdgeInsets.only(
-        bottom: 18,
-      ),
-      child: Column(
-        children: [
-          Row(
+    return GestureDetector(
+      onTapDown: (_) => setState(() => _isPressed = true),
+      onTapUp: (_) => setState(() => _isPressed = false),
+      onTapCancel: () => setState(() => _isPressed = false),
+      onTap: widget.onTap,
+      child: AnimatedScale(
+        scale: _isPressed ? 0.97 : 1,
+        duration: const Duration(milliseconds: 120),
+        child: GlassCard(
+          margin: const EdgeInsets.only(bottom: 18),
+          child: Column(
             children: [
-              Container(
-                width: 58,
-                height: 58,
-                decoration: BoxDecoration(
-                  color: AppColors.primary
-                      .withOpacity(0.12),
-                  borderRadius:
-                      BorderRadius.circular(
-                    18,
-                  ),
-                ),
-                child: Icon(
-                  type == 'PDF'
-                      ? Icons.picture_as_pdf
-                      : Icons.image_rounded,
-                  color: AppColors.primary,
-                ),
-              ),
-
-              const SizedBox(width: 16),
-
-              Expanded(
-                child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style:
-                          AppTextStyles.titleMedium,
+              Row(
+                children: [
+                  Container(
+                    width: 58,
+                    height: 58,
+                    decoration: BoxDecoration(
+                      color: AppColors.primary.withOpacity(0.12),
+                      borderRadius: BorderRadius.circular(18),
                     ),
-
-                    const SizedBox(height: 6),
-
-                    Text(
-                      date,
-                      style:
-                          AppTextStyles.bodyMedium,
+                    child: Icon(
+                      widget.type == 'PDF'
+                          ? Icons.picture_as_pdf
+                          : Icons.image_rounded,
+                      color: AppColors.primary,
                     ),
-                  ],
-                ),
-              ),
-
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: status == 'Analyzed'
-                      ? Colors.green
-                          .withOpacity(0.12)
-                      : Colors.orange
-                          .withOpacity(0.12),
-                  borderRadius:
-                      BorderRadius.circular(
-                    18,
                   ),
-                ),
-                child: Text(
-                  status,
-                  style:
-                      AppTextStyles.bodySmall,
-                ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          widget.title,
+                          style: AppTextStyles.titleMedium,
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          widget.date,
+                          style: AppTextStyles.bodyMedium,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: widget.status == 'Analyzed'
+                          ? Colors.green.withOpacity(0.12)
+                          : Colors.orange.withOpacity(0.12),
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    child: Text(
+                      widget.status,
+                      style: AppTextStyles.bodySmall,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextButton.icon(
+                      onPressed: () {},
+                      icon: const Icon(Icons.visibility_rounded, size: 20),
+                      label: const Text('Preview'),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.primary,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: TextButton.icon(
+                      onPressed: () {},
+                      icon: const Icon(Icons.download_rounded, size: 20),
+                      label: const Text('Download'),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.primary,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: TextButton.icon(
+                      onPressed: () {},
+                      icon: const Icon(Icons.share_rounded, size: 20),
+                      label: const Text('Share'),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.primary,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
-
-          const SizedBox(height: 20),
-
-          Row(
-            children: [
-              Expanded(
-                child: TextButton.icon(
-                  onPressed: () {},
-                  icon: const Icon(
-                    Icons.visibility_rounded,
-                  ),
-                  label: const Text(
-                    'Preview',
-                  ),
-                ),
-              ),
-
-              Expanded(
-                child: TextButton.icon(
-                  onPressed: () {},
-                  icon: const Icon(
-                    Icons.download_rounded,
-                  ),
-                  label: const Text(
-                    'Download',
-                  ),
-                ),
-              ),
-
-              Expanded(
-                child: TextButton.icon(
-                  onPressed: () {},
-                  icon: const Icon(
-                    Icons.share_rounded,
-                  ),
-                  label: const Text(
-                    'Share',
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
+        ),
       ),
     );
   }

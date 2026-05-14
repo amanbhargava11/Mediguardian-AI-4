@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
-class DoctorHomeScreen extends StatefulWidget {
-  const DoctorHomeScreen({super.key});
+class DoctorDashboard extends StatefulWidget {
+  const DoctorDashboard({Key? key}) : super(key: key);
 
   @override
-  State<DoctorHomeScreen> createState() => _DoctorHomeScreenState();
+  State<DoctorDashboard> createState() => _DoctorDashboardState(); // ✅ Fixed
 }
 
-class _DoctorHomeScreenState extends State<DoctorHomeScreen>
+// ✅ Class name changed from _DoctorHomeScreenState to _DoctorDashboardState
+class _DoctorDashboardState extends State<DoctorDashboard>
     with TickerProviderStateMixin {
 
   // ── Controllers ──
@@ -258,18 +259,13 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
     super.dispose();
   }
 
-  // ─────────────────────────────────────────────
-  // BUILD
-  // ─────────────────────────────────────────────
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFEDF8F5),
       body: Stack(
         children: [
-          // ── Animated background circles ──
           _buildBackgroundOrbs(),
-
           SafeArea(
             child: FadeTransition(
               opacity: _fadeController,
@@ -279,13 +275,8 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-
-                    // ── Header ──
                     _buildHeader(),
-
                     const SizedBox(height: 30),
-
-                    // ── Stats Cards ──
                     _animatedCard(
                       fadeAnim: _card1Fade,
                       slideAnim: _card1Slide,
@@ -297,9 +288,7 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
                         const Color(0xFF4DB6AC),
                       ],
                     ),
-
                     const SizedBox(height: 16),
-
                     _animatedCard(
                       fadeAnim: _card2Fade,
                       slideAnim: _card2Slide,
@@ -311,9 +300,7 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
                         const Color(0xFF26A69A),
                       ],
                     ),
-
                     const SizedBox(height: 16),
-
                     _animatedCard(
                       fadeAnim: _card3Fade,
                       slideAnim: _card3Slide,
@@ -325,10 +312,7 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
                         const Color(0xFF00BFA5),
                       ],
                     ),
-
                     const SizedBox(height: 30),
-
-                    // ── Quick Actions ──
                     FadeTransition(
                       opacity: _actionFade,
                       child: SlideTransition(
@@ -343,9 +327,7 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 16),
-
                     FadeTransition(
                       opacity: _actionFade,
                       child: SlideTransition(
@@ -371,7 +353,6 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 20),
                   ],
                 ),
@@ -383,16 +364,12 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
     );
   }
 
-  // ─────────────────────────────────────────────
-  // BACKGROUND ORBS
-  // ─────────────────────────────────────────────
   Widget _buildBackgroundOrbs() {
     return AnimatedBuilder(
       animation: Listenable.merge([_floatAnim, _rotateAnim]),
       builder: (context, _) {
         return Stack(
           children: [
-            // Top right orb
             Positioned(
               top: -60 + _floatAnim.value,
               right: -40,
@@ -405,7 +382,6 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
                 ),
               ),
             ),
-            // Bottom left orb
             Positioned(
               bottom: 100 - _floatAnim.value,
               left: -60,
@@ -418,7 +394,6 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
                 ),
               ),
             ),
-            // Small rotating circle
             Positioned(
               top: 120,
               right: 30,
@@ -437,7 +412,6 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
                 ),
               ),
             ),
-            // Tiny dot
             Positioned(
               top: 200,
               left: 20,
@@ -459,9 +433,6 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
     );
   }
 
-  // ─────────────────────────────────────────────
-  // HEADER
-  // ─────────────────────────────────────────────
   Widget _buildHeader() {
     return FadeTransition(
       opacity: _headerFade,
@@ -482,7 +453,6 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
           ),
           child: Row(
             children: [
-              // Pulsing + glowing icon
               AnimatedBuilder(
                 animation: Listenable.merge([_pulseAnim, _glowAnim]),
                 builder: (context, child) => Transform.scale(
@@ -513,9 +483,7 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
                   ),
                 ),
               ),
-
               const SizedBox(width: 16),
-
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -529,7 +497,6 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
                       ),
                     ),
                     const SizedBox(height: 4),
-                    // Animated wave dots
                     AnimatedBuilder(
                       animation: _waveAnim,
                       builder: (context, _) {
@@ -569,15 +536,12 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
                   ],
                 ),
               ),
-
-              // Notification bell with pulse ring
               AnimatedBuilder(
                 animation: _pulseAnim,
                 builder: (context, child) {
                   return Stack(
                     alignment: Alignment.center,
                     children: [
-                      // Pulse ring
                       Transform.scale(
                         scale: _pulseAnim.value,
                         child: Container(
@@ -613,9 +577,6 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
     );
   }
 
-  // ─────────────────────────────────────────────
-  // ANIMATED CARD
-  // ─────────────────────────────────────────────
   Widget _animatedCard({
     required Animation<double> fadeAnim,
     required Animation<Offset> slideAnim,
@@ -663,7 +624,6 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
           },
           child: Row(
             children: [
-              // Bouncing icon with gradient
               TweenAnimationBuilder<double>(
                 tween: Tween(begin: 0.0, end: 1.0),
                 duration: const Duration(milliseconds: 900),
@@ -699,10 +659,7 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
                   ),
                 ),
               ),
-
               const SizedBox(width: 18),
-
-              // Counter + label
               Expanded(
                 child: AnimatedBuilder(
                   animation: counter,
@@ -747,8 +704,6 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
                   },
                 ),
               ),
-
-              // Progress bar on right
               _buildMiniProgressBar(gradientColors),
             ],
           ),
@@ -757,9 +712,6 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
     );
   }
 
-  // ─────────────────────────────────────────────
-  // MINI PROGRESS BAR
-  // ─────────────────────────────────────────────
   Widget _buildMiniProgressBar(List<Color> colors) {
     return AnimatedBuilder(
       animation: _waveAnim,
@@ -790,9 +742,6 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
     );
   }
 
-  // ─────────────────────────────────────────────
-  // ACTION BUTTON
-  // ─────────────────────────────────────────────
   Widget _actionButton({
     required IconData icon,
     required String title,
@@ -820,7 +769,6 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
         },
         child: Column(
           children: [
-            // Rotating icon on hover (always float)
             AnimatedBuilder(
               animation: _floatAnim,
               builder: (context, child) => Transform.translate(
@@ -864,9 +812,6 @@ class _DoctorHomeScreenState extends State<DoctorHomeScreen>
   }
 }
 
-// ─────────────────────────────────────────────
-// PRESSABLE BUTTON
-// ─────────────────────────────────────────────
 class _PressableButton extends StatefulWidget {
   final Widget child;
   const _PressableButton({required this.child});

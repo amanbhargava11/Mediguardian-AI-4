@@ -7,7 +7,7 @@ import '../features/auth/presentation/screens/login_screen.dart';
 import '../features/auth/presentation/screens/otp_screen.dart';
 import '../features/auth/presentation/screens/signup_screen.dart';
 import '../features/diet/presentation/screens/diet_dashboard.dart';
-import '../features/doctor/presentation/screens/doctor_dashboard.dart';
+import 'package:mediguardian_ai/features/doctor/presentation/screens/doctor_dashboard.dart';
 import '../features/home/presentation/screen/home_screen.dart';
 import '../features/medication/presentation/screens/medication_schedule_screen.dart';
 import '../features/notifications/presentation/screens/notifications_screen.dart';
@@ -29,11 +29,14 @@ class AppPages {
   AppPages._();
 
   static final pages = [
+    // ✅ SPLASH SCREEN (Har baar open hone par)
     GetPage(
       name: AppRoutes.splash,
       page: () => const SplashScreen(),
       transition: Transition.fadeIn,
     ),
+
+    // ✅ ONBOARDING SCREENS (Sirf pehli baar)
     GetPage(
       name: AppRoutes.onboarding1,
       page: () => const OnboardingScreen1(),
@@ -54,6 +57,8 @@ class AppPages {
       page: () => const PermissionsScreen(),
       transition: Transition.rightToLeft,
     ),
+
+    // ✅ AUTH SCREENS
     GetPage(
       name: AppRoutes.login,
       page: () => const LoginScreen(),
@@ -66,7 +71,7 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.otp,
-      page: () => const OtpScreen(),           // ← This was causing the error
+      page: () => const OtpScreen(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
@@ -74,6 +79,8 @@ class AppPages {
       page: () => const ForgotPasswordScreen(),
       transition: Transition.downToUp,
     ),
+
+    // ✅ HOME & FEATURES
     GetPage(
       name: AppRoutes.home,
       page: () => const HomeScreen(),
@@ -116,11 +123,7 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.yoga,
-      page: () => const Scaffold(
-  body: Center(
-    child: Text("Yoga Dashboard"),
-  ),
-),
+      page: () => const YogaDashboard(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
@@ -130,7 +133,7 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.doctorDashboard,
-      page: () => const DoctorHomeScreen(),
+      page: () => const DoctorDashboard(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
